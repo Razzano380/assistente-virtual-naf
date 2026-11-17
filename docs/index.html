@@ -168,7 +168,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
     <div class="note"><b>Estágio atual</b>
       <ul style="margin:6px 0 0;padding-left:18px">
         <li>Base carregada: 4 PDFs da Receita Federal, divididos em 1.867 trechos.</li>
-        <li>Teste com 80 perguntas cuja resposta já se conhece, feitas ao chat publicado: 78 certas (97,5%). Antes da última melhoria eram 92%.</li>
+        <li>Teste com 80 perguntas cuja resposta já se conhece, feitas ao chat publicado: 79 certas (99%). Antes das últimas melhorias eram 92%.</li>
         <li>Quando a resposta não está nos documentos, o assistente indica o site da Receita Federal ou, para MEI, o Guia do MEI do Sebrae.</li>
         <li>O assistente está publicado em <a href="app/">razzano380.github.io/assistente-virtual-naf/app</a>. Na primeira visita, o navegador baixa o modelo de busca (cerca de 113 MB); depois, ele fica guardado.</li>
       </ul>
@@ -204,17 +204,21 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
           <li>Histórico da conversa: perguntas curtas como "e se eu passar disso?" entendem a pergunta anterior</li>
           <li>Resposta aparecendo aos poucos (streaming)</li>
           <li>Filtro por categoria na busca (IRPF, MEI ou DIRF)</li>
+          <li>Conversa no formato de aplicativo de mensagem e contato do NAF no chat</li>
         </ul>
       </div>
       <div class="card">
         <h3>Em desenvolvimento</h3>
         <ul class="status todo">
-          <li>Corrigir as 2 perguntas que ainda erram no teste de ponta a ponta (hoje 78 de 80, 97,5%)</li>
+          <li>Corrigir a pergunta que ainda erra no teste de ponta a ponta (hoje 79 de 80, 99%)</li>
+          <li>Atualizar a base com os PDFs oficiais de 2026 (o P&amp;R IRPF 2026 já foi publicado pela Receita)</li>
         </ul>
       </div>
       <div class="card">
         <h3>Próximas entregas</h3>
         <ul class="status todo">
+          <li>Busca também nos sites oficiais (Receita Federal e Sebrae), além dos PDFs (em estudo)</li>
+          <li>Rotina que procura PDFs novos nos sites oficiais a cada ano (em estudo)</li>
           <li>Segunda IA conferindo se a resposta está nos trechos (em avaliação)</li>
         </ul>
       </div>
@@ -289,6 +293,11 @@ npm test                # roda os testes</pre>
         <li>Mensagens soltas ou fora do assunto (como "sabao") passaram a receber "Não encontrei", em vez de uma resposta inventada.</li>
         <li>Histórico da conversa, resposta em streaming e filtro por categoria no chat.</li>
         <li>Divisor de texto passou a reconhecer a numeração do PDF gov_MEI (de 159 para 382 trechos, um por pergunta). Teste de ponta a ponta: 78 certas de 80 (97,5%).</li>
+        <li>A IA que escolhe os trechos passou a comparar a situação da pergunta com a do título: 79 certas de 80 (99%).</li>
+      </ul></div>
+      <div><time datetime="2026-11-16">16/11/2026</time><ul>
+        <li>Pedidos do professor responsável pelo NAF: pergunta à direita e resposta à esquerda, com cores diferentes, como nos aplicativos de mensagem.</li>
+        <li>Contato do NAF no chat (inscrição para atendimento presencial ou remoto e e-mail), também nas respostas "Não encontrei".</li>
       </ul></div>
     </div>
   </div>

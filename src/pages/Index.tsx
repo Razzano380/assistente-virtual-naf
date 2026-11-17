@@ -8,6 +8,9 @@ import type { Fonte, Mensagem } from '@/components/chat/types'
 import { mensagemDeErro } from '@/integrations/supabase/client'
 
 const CATEGORIAS = ['IRPF', 'MEI', 'DIRF'] as const
+// Contatos passados pelo professor responsável pelo NAF (o link é o do QR code de inscrição).
+const NAF_EMAIL = 'naf@fmu.br'
+const NAF_INSCRICAO = 'https://forms.cloud.microsoft/r/qweuKC6AxF'
 
 const EXEMPLOS = [
   'Quem está obrigado a declarar o Imposto de Renda?',
@@ -92,7 +95,7 @@ export default function Index() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 pb-44 pt-8">
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 pb-52 pt-8">
         <header className="mb-6 flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
@@ -160,7 +163,16 @@ export default function Index() {
           </div>
           <ChatInput onSend={perguntar} disabled={carregando} />
           <p className="mt-2 text-center text-xs text-muted-foreground">
-            Respostas geradas por IA com base em documentos oficiais. Confirme no atendimento do NAF.
+            Respostas geradas por IA com base em documentos oficiais. Confirme no atendimento do NAF (presencial ou
+            remoto):{' '}
+            <a href={NAF_INSCRICAO} target="_blank" rel="noreferrer" className="text-primary underline">
+              inscreva-se
+            </a>{' '}
+            ou escreva para{' '}
+            <a href={`mailto:${NAF_EMAIL}`} className="text-primary underline">
+              {NAF_EMAIL}
+            </a>
+            .
           </p>
         </div>
       </div>

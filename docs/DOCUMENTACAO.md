@@ -118,7 +118,7 @@ Falhas: prazo de entrega do IR (a busca traz o prazo da Dirf), calendário da re
 
 ## 8. Funcionalidades em desenvolvimento
 
-- Corrigir as 2 perguntas que ainda erram no teste de ponta a ponta (ver acima).
+- Corrigir a pergunta que ainda erra no teste de ponta a ponta (ver acima).
 
 O aplicativo está publicado em https://razzano380.github.io/assistente-virtual-naf/app/ (build estático em `docs/app`, gerado por `npm run build:pages`).
 
@@ -135,7 +135,9 @@ O aplicativo está publicado em https://razzano380.github.io/assistente-virtual-
 
 ## 10. Próximos passos
 
-- **Corrigir as 2 falhas restantes** (97,5% de ponta a ponta). Cada mudança é medida com `npm run avaliar` (busca, sem custo) e `npm run avaliar:chat` (chat publicado, gasta cota da Groq; ~45 min por causa do limite de uso).
+- **Seletor com paráfrases (12/11): 79/80 (99%).** O prompt da escolha passou a pedir a comparação da situação da pergunta com a do título (o usuário usa palavras do dia a dia; o título, termos técnicos) e o esforço de raciocínio foi de `low` para `medium`. "Como declarar aluguel que eu recebo?" passou. O número junta a execução completa com a repetição das 2 falhas e de uma amostra de 13 perguntas que já passavam (todas continuaram certas); as 80 não foram refeitas de uma vez. Ainda erra "Recebi dinheiro do dono para sair do imóvel alugado…" (a pergunta 216 está em 13º entre os candidatos e o chat responde "Não encontrei").
+- **Pedidos do professor responsável pelo NAF (16/11):** feito: pergunta à direita e resposta à esquerda com cores diferentes; contato do NAF (inscrição e e-mail) no rodapé do chat e nas respostas "Não encontrei". A fazer: atualizar a base com os PDFs de 2026 (o P&R IRPF 2026, com 745 perguntas, saiu em abril de 2026); estudar a busca direto nos sites oficiais e uma rotina anual que procure PDFs novos.
+- **Corrigir a falha restante** (99% de ponta a ponta). Cada mudança é medida com `npm run avaliar` (busca, sem custo) e `npm run avaliar:chat` (chat publicado, gasta cota da Groq; ~45 min por causa do limite de uso).
 - O chat baixa ~113 MB (modelo) na primeira visita; fica em cache no navegador.
 - Registrar uma demonstração com resposta e fontes.
 - Ideia em avaliação: uma segunda chamada à IA conferindo se a resposta está nos trechos (custa uma chamada a mais por pergunta).
