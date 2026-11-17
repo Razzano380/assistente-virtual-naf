@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { gerarEmbeddings } from '../src/lib/embeddings.ts'
 
 const ESPERA = 32_000
-const DOCS = { irpf: 'P&R IRPF', dirf: 'Dirf', mei: 'perguntaS_mei', gov: 'gov_MEI' }
+const DOCS = { irpf: 'irpf-2026', dirf: 'Dirf', mei: 'perguntaS_mei', gov: 'gov_MEI' }
 const env = Object.fromEntries(
   readFileSync(new URL('../.env', import.meta.url), 'utf8').split(/\r?\n/).filter((l) => l.includes('=')).map((l) => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()]),
 )

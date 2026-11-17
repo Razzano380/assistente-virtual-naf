@@ -1,4 +1,4 @@
-﻿# Assistente Virtual NAF
+# Assistente Virtual NAF
 
 Chatbot RAG que responde dúvidas sobre IRPF, MEI e DIRF **apenas** com base em PDFs oficiais da Receita Federal.
 É uma recriação do chatbot "Trabalho Garantido" (Streamlit + LangChain + Chroma + Groq) na stack Lovable.
@@ -6,7 +6,7 @@ Chatbot RAG que responde dúvidas sobre IRPF, MEI e DIRF **apenas** com base em 
 - **Página de apresentação:** https://razzano380.github.io/assistente-virtual-naf/
 - **Documentação completa:** [docs/DOCUMENTACAO.md](docs/DOCUMENTACAO.md)
 - **App publicado:** https://razzano380.github.io/assistente-virtual-naf/app/ (`/app/admin/` para administradores)
-- **Estágio (16/11/2026):** base carregada (4 PDFs, cerca de 2.090 trechos); no teste de ponta a ponta o chat acerta 79 de 80 perguntas do gabarito (99%).
+- **Estágio (17/11/2026):** base carregada com o P&R IRPF 2026 (4 PDFs, cerca de 2.290 trechos); no teste de ponta a ponta o chat acerta 79 de 80 perguntas do gabarito (99%).
 
 ## Fluxo RAG
 
@@ -58,7 +58,7 @@ select id, 'admin' from auth.users where email = 'pessoa@exemplo.com';
 
 ## Base de conhecimento
 
-Em `/admin`, envie os PDFs com a categoria certa: P&R IRPF 2024 → IRPF, P&R MEI e perguntas_mei → MEI, Dirf 2025 → DIRF.
+Em `/admin`, envie os PDFs com a categoria certa: P&R IRPF 2026 → IRPF, P&R MEI e perguntas_mei → MEI, Dirf 2025 → DIRF.
 Um PDF com o mesmo nome substitui o anterior. PDFs escaneados (só imagem) não têm texto e são recusados.
 
 ## Testes

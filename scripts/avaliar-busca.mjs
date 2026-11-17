@@ -12,7 +12,7 @@ import { MODELO, gerarEmbeddings } from '../src/lib/embeddings.ts'
 const K = 6 // trechos que vão para a resposta (supabase/functions/chat)
 const CANDIDATOS = 20 // trechos que a IA examina antes de escolher os K (supabase/functions/chat)
 const TOLERANCIA = 1 // a resposta pode continuar na página seguinte à da pergunta
-const DOCS = { irpf: 'P&R IRPF', dirf: 'Dirf', mei: 'perguntaS_mei', gov: 'gov_MEI' }
+const DOCS = { irpf: 'irpf-2026', dirf: 'Dirf', mei: 'perguntaS_mei', gov: 'gov_MEI' }
 
 const pasta = process.argv[2] ?? process.env.NAF_PDFS
 if (!pasta || !existsSync(pasta)) {

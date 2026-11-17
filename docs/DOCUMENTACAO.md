@@ -1,4 +1,4 @@
-﻿# Documentação do projeto — Assistente Virtual NAF
+# Documentação do projeto — Assistente Virtual NAF
 
 Atualizada em 09/11/2026.
 
@@ -8,7 +8,7 @@ Responder dúvidas sobre IRPF, MEI e DIRF com base **somente** nos documentos of
 
 ## 2. Problema
 
-As respostas oficiais estão em PDFs longos (o "Perguntas e Respostas" do IRPF 2024 tem 301 páginas). Encontrar um trecho específico é demorado, e chatbots genéricos podem inventar informação fiscal.
+As respostas oficiais estão em PDFs longos (o "Perguntas e Respostas" do IRPF 2026 tem 340 páginas). Encontrar um trecho específico é demorado, e chatbots genéricos podem inventar informação fiscal.
 
 ## 3. Justificativa
 
@@ -137,6 +137,7 @@ O aplicativo está publicado em https://razzano380.github.io/assistente-virtual-
 
 - **Seletor com paráfrases (12/11): 79/80 (99%).** O prompt da escolha passou a pedir a comparação da situação da pergunta com a do título (o usuário usa palavras do dia a dia; o título, termos técnicos) e o esforço de raciocínio foi de `low` para `medium`. "Como declarar aluguel que eu recebo?" passou. O número junta a execução completa com a repetição das 2 falhas e de uma amostra de 13 perguntas que já passavam (todas continuaram certas); as 80 não foram refeitas de uma vez. Ainda erra "Recebi dinheiro do dono para sair do imóvel alugado…" (a pergunta 216 está em 13º entre os candidatos e o chat responde "Não encontrei").
 - **Pedidos do professor responsável pelo NAF (16/11):** feito: pergunta à direita e resposta à esquerda com cores diferentes; contato do NAF (inscrição e e-mail) no rodapé do chat e nas respostas "Não encontrei". A fazer: atualizar a base com os PDFs de 2026 (o P&R IRPF 2026, com 745 perguntas, saiu em abril de 2026); estudar a busca direto nos sites oficiais e uma rotina anual que procure PDFs novos.
+- **Base IRPF 2026 (17/11): 79/80 (99%).** O P&R IRPF 2024 (301 páginas, 1.511 trechos) foi trocado pelo P&R IRPF 2026 (340 páginas, 732 perguntas, 1.715 trechos). As 30 perguntas de IRPF do gabarito foram levadas para as páginas de 2026 pelo título (25 títulos idênticos; nos outros 5 muda só o ano ou uma palavra). Os PDFs de MEI e Dirf não têm edição nova: o Perguntão MEI mais recente é de 29/04/2025 e a Dirf foi extinta (última entrega em 2025, ano-calendário 2024). Passou a acertar "Recebi dinheiro do dono para sair do imóvel alugado…". Erra "Qual o prazo para entregar a declaração do IR?": a pergunta 021 fica em 18º entre os candidatos, atrás de perguntas de prazo da Dirf; uma regra no prompt da escolha ("declaração do IR" = Declaração de Ajuste Anual) não resolveu.
 - **Corrigir a falha restante** (99% de ponta a ponta). Cada mudança é medida com `npm run avaliar` (busca, sem custo) e `npm run avaliar:chat` (chat publicado, gasta cota da Groq; ~45 min por causa do limite de uso).
 - O chat baixa ~113 MB (modelo) na primeira visita; fica em cache no navegador.
 - Registrar uma demonstração com resposta e fontes.
@@ -146,7 +147,7 @@ O aplicativo está publicado em https://razzano380.github.io/assistente-virtual-
 
 ## 11. Referências
 
-- Receita Federal: Perguntas e Respostas IRPF 2024, Perguntas e Respostas MEI, Perguntas e Respostas Dirf 2025.
+- Receita Federal: Perguntas e Respostas IRPF 2026 (até 16/11/2026 a base usava a edição de 2024), Perguntas e Respostas MEI, Perguntas e Respostas Dirf 2025.
 - Supabase: documentação de pgvector, Edge Functions e Row Level Security (https://supabase.com/docs).
 - Groq: documentação da API (https://console.groq.com/docs).
 - LangChain: `RecursiveCharacterTextSplitter`, base do divisor de texto.

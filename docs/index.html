@@ -103,7 +103,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
   <div class="wrap">
     <div class="grid">
       <div class="card"><h3>Objetivo</h3><p>Dar respostas rápidas e confiáveis a dúvidas fiscais comuns, apoiando o atendimento do NAF (Núcleo de Apoio Contábil e Fiscal).</p></div>
-      <div class="card"><h3>Problema</h3><p>As respostas oficiais estão em PDFs longos. Só o "Perguntas e Respostas" do IRPF 2024 tem 301 páginas. Achar um trecho específico leva tempo.</p></div>
+      <div class="card"><h3>Problema</h3><p>As respostas oficiais estão em PDFs longos. Só o "Perguntas e Respostas" do IRPF 2026 tem 340 páginas. Achar um trecho específico leva tempo.</p></div>
       <div class="card"><h3>Solução</h3><p>Busca semântica nos PDFs e uma IA que só responde com o que encontrou. Se não encontrou, ela diz que não sabe.</p></div>
     </div>
   </div>
@@ -197,7 +197,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
           <li>Upload de PDF com barra de progresso, lista e exclusão</li>
           <li>Divisor de texto com testes automatizados</li>
           <li>Banco, permissões e funções publicados no Supabase</li>
-          <li>Base carregada: 4 PDFs, cerca de 2.090 trechos</li>
+          <li>Base carregada com o P&amp;R IRPF 2026: 4 PDFs, cerca de 2.290 trechos</li>
           <li>Verificação em duas etapas e limite de uso no chat</li>
           <li>Avaliação automática da busca com 74 perguntas</li>
           <li>Aplicativo publicado no GitHub Pages</li>
@@ -211,7 +211,6 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
         <h3>Em desenvolvimento</h3>
         <ul class="status todo">
           <li>Corrigir a pergunta que ainda erra no teste de ponta a ponta (hoje 79 de 80, 99%)</li>
-          <li>Atualizar a base com os PDFs oficiais de 2026 (o P&amp;R IRPF 2026 já foi publicado pela Receita)</li>
         </ul>
       </div>
       <div class="card">
@@ -298,6 +297,10 @@ npm test                # roda os testes</pre>
       <div><time datetime="2026-11-16">16/11/2026</time><ul>
         <li>Pedidos do professor responsável pelo NAF: pergunta à direita e resposta à esquerda, com cores diferentes, como nos aplicativos de mensagem.</li>
         <li>Contato do NAF no chat (inscrição para atendimento presencial ou remoto e e-mail), também nas respostas "Não encontrei".</li>
+      </ul></div>
+      <div><time datetime="2026-11-17">17/11/2026</time><ul>
+        <li>Base atualizada: o P&amp;R IRPF 2024 deu lugar ao P&amp;R IRPF 2026 (340 páginas, 732 perguntas). Os PDFs de MEI já eram os mais recentes, e a Dirf foi extinta, sem edição nova.</li>
+        <li>Teste de ponta a ponta com a base nova: 79 certas de 80 (99%).</li>
       </ul></div>
     </div>
   </div>
