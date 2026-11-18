@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "avaliar": "node scripts/avaliar-busca.mjs",
-    "avaliar:chat": "node scripts/avaliar-chat.mjs"
+    "avaliar:chat": "node scripts/avaliar-chat.mjs",
+    "perguntar": "node scripts/perguntar.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^3.5.1",

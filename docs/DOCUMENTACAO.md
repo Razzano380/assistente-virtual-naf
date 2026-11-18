@@ -35,9 +35,11 @@ O projeto recria, em tecnologia web, um chatbot de referência feito em Python (
 PERGUNTA
 navegador: embedding da pergunta (multilingual-e5-small, prefixo "query: ")
 navegador ──> função chat (pergunta + vetor)
-                          ──> match_documents: 20 candidatos mais parecidos (pgvector)
+                          ──> match_documents: 30 candidatos mais parecidos (pgvector)
                           ──> Groq gpt-oss-20b: escolhe os 6 trechos que respondem
                           ──> Groq: resposta usando só os trechos
+                          ──> sem resposta nos trechos: gpt-oss-120b com busca na web (browser_search),
+                              só páginas da Receita Federal e do Sebrae, com link obrigatório
           <── resposta + fontes (documento, categoria, página)
 
 DOCUMENTO (somente admin)
@@ -118,7 +120,7 @@ Falhas: prazo de entrega do IR (a busca traz o prazo da Dirf), calendário da re
 
 ## 8. Funcionalidades em desenvolvimento
 
-- Corrigir a pergunta que ainda erra no teste de ponta a ponta (ver acima).
+- Medir a busca nos sites oficiais com um conjunto de perguntas que não estão nos PDFs (`npm run perguntar -- "..."` mostra a resposta completa de uma pergunta).
 
 O aplicativo está publicado em https://razzano380.github.io/assistente-virtual-naf/app/ (build estático em `docs/app`, gerado por `npm run build:pages`).
 
@@ -136,9 +138,12 @@ O aplicativo está publicado em https://razzano380.github.io/assistente-virtual-
 ## 10. Próximos passos
 
 - **Seletor com paráfrases (12/11): 79/80 (99%).** O prompt da escolha passou a pedir a comparação da situação da pergunta com a do título (o usuário usa palavras do dia a dia; o título, termos técnicos) e o esforço de raciocínio foi de `low` para `medium`. "Como declarar aluguel que eu recebo?" passou. O número junta a execução completa com a repetição das 2 falhas e de uma amostra de 13 perguntas que já passavam (todas continuaram certas); as 80 não foram refeitas de uma vez. Ainda erra "Recebi dinheiro do dono para sair do imóvel alugado…" (a pergunta 216 está em 13º entre os candidatos e o chat responde "Não encontrei").
-- **Pedidos do professor responsável pelo NAF (16/11):** feito: pergunta à direita e resposta à esquerda com cores diferentes; contato do NAF (inscrição e e-mail) no rodapé do chat e nas respostas "Não encontrei". A fazer: atualizar a base com os PDFs de 2026 (o P&R IRPF 2026, com 745 perguntas, saiu em abril de 2026); estudar a busca direto nos sites oficiais e uma rotina anual que procure PDFs novos.
+- **Pedidos do professor responsável pelo NAF (16/11):** feito: pergunta à direita e resposta à esquerda com cores diferentes; contato do NAF (inscrição e e-mail) no rodapé do chat e nas respostas "Não encontrei". Os demais pedidos (PDFs de 2026, busca nos sites oficiais e rotina anual) foram feitos em 17/11 (ver abaixo).
 - **Base IRPF 2026 (17/11): 79/80 (99%).** O P&R IRPF 2024 (301 páginas, 1.511 trechos) foi trocado pelo P&R IRPF 2026 (340 páginas, 732 perguntas, 1.715 trechos). As 30 perguntas de IRPF do gabarito foram levadas para as páginas de 2026 pelo título (25 títulos idênticos; nos outros 5 muda só o ano ou uma palavra). Os PDFs de MEI e Dirf não têm edição nova: o Perguntão MEI mais recente é de 29/04/2025 e a Dirf foi extinta (última entrega em 2025, ano-calendário 2024). Passou a acertar "Recebi dinheiro do dono para sair do imóvel alugado…". Erra "Qual o prazo para entregar a declaração do IR?": a pergunta 021 fica em 18º entre os candidatos, atrás de perguntas de prazo da Dirf; uma regra no prompt da escolha ("declaração do IR" = Declaração de Ajuste Anual) não resolveu.
-- **Corrigir a falha restante** (99% de ponta a ponta). Cada mudança é medida com `npm run avaliar` (busca, sem custo) e `npm run avaliar:chat` (chat publicado, gasta cota da Groq; ~45 min por causa do limite de uso).
+- **Prazo do IR corrigido, busca nos sites e lembrete anual (17/11).** Com 30 candidatos em vez de 20, a pergunta 021 entra na lista e "Qual o prazo para entregar a declaração do IR?" passou a acertar. Na repetição das 2 perguntas de prazo e das 6 fora da base, 7 acertaram e 1 não foi refeita porque a cota diária da Groq acabou. As outras 72 não foram refeitas com 30 candidatos.
+  - **Busca nos sites oficiais** (pedido do professor): se os PDFs não têm a resposta, a função chama o `gpt-oss-120b` com a ferramenta `browser_search` da Groq, instruída a pesquisar só em gov.br/receitafederal e sebrae.com.br. A resposta só aparece se trouxer link para uma dessas páginas; senão fica o "Não encontrei". O aviso "Não está nos documentos do NAF; encontrei nos sites oficiais" vem antes da resposta. Mensagens fora do tema recebem uma marca interna e não disparam a busca, para não gastar cota. Raspar o gov.br direto não é possível porque o site responde 403 a acesso automatizado.
+  - **Rotina anual** (`.github/workflows/lembrete-pdfs.yml`): todo 15 de abril o GitHub abre um issue com o passo a passo para baixar o novo P&R IRPF, enviá-lo em `/admin` e refazer os testes. Também pode ser disparada à mão em Actions. O GitHub suspende agendamentos de repositórios sem commits há 60 dias; nesse caso é preciso reativar em Actions.
+- **Medir a busca nos sites** e refazer as 80 perguntas com 30 candidatos. Cada mudança é medida com `npm run avaliar` (busca, sem custo) e `npm run avaliar:chat` (chat publicado, gasta cota da Groq; ~45 min por causa do limite de uso). Cada mudança é medida com `npm run avaliar` (busca, sem custo) e `npm run avaliar:chat` (chat publicado, gasta cota da Groq; ~45 min por causa do limite de uso).
 - O chat baixa ~113 MB (modelo) na primeira visita; fica em cache no navegador.
 - Registrar uma demonstração com resposta e fontes.
 - Ideia em avaliação: uma segunda chamada à IA conferindo se a resposta está nos trechos (custa uma chamada a mais por pergunta).

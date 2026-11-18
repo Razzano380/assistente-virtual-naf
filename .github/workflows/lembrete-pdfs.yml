@@ -1,0 +1,31 @@
+# Rotina anual pedida pelo professor: todo ano a Receita publica o novo P&R IRPF (março/abril).
+# O gov.br bloqueia acesso automatizado (403), então a rotina não baixa nada: abre um issue com o passo a passo
+# para um administrador baixar os PDFs novos e enviá-los em /admin.
+# shortcut: o GitHub desliga agendamentos de repositórios sem commits há 60 dias; reative em Actions se isso ocorrer.
+name: Lembrete anual de PDFs
+
+on:
+  schedule:
+    - cron: '0 12 15 4 *' # 15 de abril, 9h de Brasília
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  lembrete:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ANO=$(date +%Y)
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Atualizar a base do chatbot com os PDFs de $ANO" \
+            --body "Rotina anual do Assistente Virtual NAF.
+
+          1. Baixe o novo **Perguntas e Respostas IRPF $ANO** em https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-frequentes/declaracoes/dirpf
+          2. Veja se há edição nova do P&R do MEI em https://www.gov.br/empresas-e-negocios/pt-br/empreendedor
+          3. Em /admin, envie o PDF novo com a categoria certa e exclua a edição antiga.
+          4. Rode \`npm run avaliar\` e \`npm run avaliar:chat\` e ajuste páginas do \`scripts/gabarito.json\` se mudaram.
+          5. Atualize a data e o resultado em README, docs/DOCUMENTACAO.md e docs/index.html."

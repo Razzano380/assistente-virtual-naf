@@ -6,15 +6,18 @@ Chatbot RAG que responde dúvidas sobre IRPF, MEI e DIRF **apenas** com base em 
 - **Página de apresentação:** https://razzano380.github.io/assistente-virtual-naf/
 - **Documentação completa:** [docs/DOCUMENTACAO.md](docs/DOCUMENTACAO.md)
 - **App publicado:** https://razzano380.github.io/assistente-virtual-naf/app/ (`/app/admin/` para administradores)
-- **Estágio (17/11/2026):** base carregada com o P&R IRPF 2026 (4 PDFs, cerca de 2.290 trechos); no teste de ponta a ponta o chat acerta 79 de 80 perguntas do gabarito (99%).
+- **Estágio (17/11/2026):** base carregada com o P&R IRPF 2026 (4 PDFs, cerca de 2.290 trechos); no teste de ponta a ponta o chat acerta 79 de 80 perguntas do gabarito (99%); com 30 candidatos, a pergunta que errava (prazo do IR) passou a acertar. Sem resposta nos PDFs, o chat busca nos sites oficiais.
 
 ## Fluxo RAG
 
 ```
-Pergunta → embedding no navegador (multilingual-e5-small, 384 dim) → busca no pgvector (20 candidatos, cosseno)
+Pergunta → embedding no navegador (multilingual-e5-small, 384 dim) → busca no pgvector (30 candidatos, cosseno)
         → Groq GPT-OSS-20B escolhe os 6 trechos que respondem
         → prompt + contexto → Groq GPT-OSS-120B (temperature 0) → resposta com fontes
+        → sem resposta nos PDFs: GPT-OSS-120B com browser_search, só sites da Receita e do Sebrae, com link
 ```
+
+Todo 15 de abril, `.github/workflows/lembrete-pdfs.yml` abre um issue lembrando de trocar os PDFs pelas edições novas.
 
 Ingestão (página `/admin`): PDF → `pdfjs-dist` no navegador (texto por página) → um trecho por pergunta numerada (sem numeração: 1000/200)
 → embeddings multilingual-e5-small gerados no navegador (`@huggingface/transformers`, ~113 MB baixados na 1ª vez;
@@ -72,3 +75,5 @@ em `scripts/.cache`; as seguintes levam segundos. Para testar uma pergunta nova,
 
 `npm run avaliar:chat` manda as mesmas perguntas ao **chat publicado** e confere as fontes da resposta (gasta cota
 da Groq; espera 32 s entre perguntas por causa do limite de uso; retoma de onde parou).
+
+`npm run perguntar -- "sua pergunta"` manda uma pergunta ao chat publicado e mostra a resposta inteira e as fontes.

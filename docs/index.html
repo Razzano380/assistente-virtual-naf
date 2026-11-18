@@ -205,19 +205,19 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
           <li>Resposta aparecendo aos poucos (streaming)</li>
           <li>Filtro por categoria na busca (IRPF, MEI ou DIRF)</li>
           <li>Conversa no formato de aplicativo de mensagem e contato do NAF no chat</li>
+          <li>Busca nos sites oficiais (Receita Federal e Sebrae) quando a resposta não está nos PDFs, sempre com o link da página</li>
+          <li>Lembrete anual (GitHub Actions, todo 15 de abril) para atualizar a base com os PDFs novos</li>
         </ul>
       </div>
       <div class="card">
         <h3>Em desenvolvimento</h3>
         <ul class="status todo">
-          <li>Corrigir a pergunta que ainda erra no teste de ponta a ponta (hoje 79 de 80, 99%)</li>
+          <li>Medir a busca nos sites oficiais com perguntas que não estão nos PDFs</li>
         </ul>
       </div>
       <div class="card">
         <h3>Próximas entregas</h3>
         <ul class="status todo">
-          <li>Busca também nos sites oficiais (Receita Federal e Sebrae), além dos PDFs (em estudo)</li>
-          <li>Rotina que procura PDFs novos nos sites oficiais a cada ano (em estudo)</li>
           <li>Segunda IA conferindo se a resposta está nos trechos (em avaliação)</li>
         </ul>
       </div>
@@ -301,6 +301,9 @@ npm test                # roda os testes</pre>
       <div><time datetime="2026-11-17">17/11/2026</time><ul>
         <li>Base atualizada: o P&amp;R IRPF 2024 deu lugar ao P&amp;R IRPF 2026 (340 páginas, 732 perguntas). Os PDFs de MEI já eram os mais recentes, e a Dirf foi extinta, sem edição nova.</li>
         <li>Teste de ponta a ponta com a base nova: 79 certas de 80 (99%).</li>
+        <li>A busca passou a trazer 30 trechos em vez de 20, e "Qual o prazo para entregar a declaração do IR?" passou a acertar.</li>
+        <li>Quando a resposta não está nos PDFs, o chat procura nos sites da Receita Federal e do Sebrae e mostra a resposta com o link da página. Mensagens fora do tema não disparam essa busca.</li>
+        <li>Lembrete anual no GitHub (15 de abril) com o passo a passo para trocar os PDFs pelas edições novas. A rotina não baixa os PDFs sozinha porque o gov.br bloqueia acesso automatizado.</li>
       </ul></div>
     </div>
   </div>
