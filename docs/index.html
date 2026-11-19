@@ -207,12 +207,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
           <li>Conversa no formato de aplicativo de mensagem e contato do NAF no chat</li>
           <li>Busca nos sites oficiais (Receita Federal e Sebrae) quando a resposta não está nos PDFs, sempre com o link da página</li>
           <li>Lembrete anual (GitHub Actions, todo 15 de abril) para atualizar a base com os PDFs novos</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Em desenvolvimento</h3>
-        <ul class="status todo">
-          <li>Medir a busca nos sites oficiais com perguntas que não estão nos PDFs</li>
+          <li>Teste de ponta a ponta: 80 de 80 perguntas certas (100%)</li>
         </ul>
       </div>
       <div class="card">
@@ -304,6 +299,10 @@ npm test                # roda os testes</pre>
         <li>A busca passou a trazer 30 trechos em vez de 20, e "Qual o prazo para entregar a declaração do IR?" passou a acertar.</li>
         <li>Quando a resposta não está nos PDFs, o chat procura nos sites da Receita Federal e do Sebrae e mostra a resposta com o link da página. Mensagens fora do tema não disparam essa busca.</li>
         <li>Lembrete anual no GitHub (15 de abril) com o passo a passo para trocar os PDFs pelas edições novas. A rotina não baixa os PDFs sozinha porque o gov.br bloqueia acesso automatizado.</li>
+      </ul></div>
+      <div><time datetime="2026-11-19">19/11/2026</time><ul>
+        <li>Teste de ponta a ponta refeito do zero com os 30 trechos: 80 de 80 (100%).</li>
+        <li>Busca nos sites oficiais testada com uma pergunta fora dos PDFs: respondeu certo, com o link da Receita Federal.</li>
       </ul></div>
     </div>
   </div>

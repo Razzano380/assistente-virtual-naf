@@ -6,7 +6,7 @@ Chatbot RAG que responde dúvidas sobre IRPF, MEI e DIRF **apenas** com base em 
 - **Página de apresentação:** https://razzano380.github.io/assistente-virtual-naf/
 - **Documentação completa:** [docs/DOCUMENTACAO.md](docs/DOCUMENTACAO.md)
 - **App publicado:** https://razzano380.github.io/assistente-virtual-naf/app/ (`/app/admin/` para administradores)
-- **Estágio (17/11/2026):** base carregada com o P&R IRPF 2026 (4 PDFs, cerca de 2.290 trechos); no teste de ponta a ponta o chat acerta 79 de 80 perguntas do gabarito (99%); com 30 candidatos, a pergunta que errava (prazo do IR) passou a acertar. Sem resposta nos PDFs, o chat busca nos sites oficiais.
+- **Estágio (19/11/2026):** base carregada com o P&R IRPF 2026 (4 PDFs, cerca de 2.290 trechos); no teste de ponta a ponta o chat acerta 80 de 80 perguntas do gabarito (100%). Sem resposta nos PDFs, o chat busca nos sites oficiais (Receita Federal e Sebrae).
 
 ## Fluxo RAG
 
