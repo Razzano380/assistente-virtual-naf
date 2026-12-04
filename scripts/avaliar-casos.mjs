@@ -49,12 +49,13 @@ for (const [i, caso] of CASOS.entries()) {
     await sleep(ESPERA)
   }
   const texto = r.resposta ?? r.error ?? ''
-  const conferir = texto.replace(/(\d)[\s  ](?=\d{3}\b)/g, '$1.') // "40 500" conta como "40.500"
+  // O modelo usa espaços e hífens especiais (U+00A0, U+202F, U+2011); "40 500" conta como "40.500".
+  const conferir = texto.replace(/[   ]/g, ' ').replace(/‑/g, '-').replace(/(\d) (?=\d{3}\b)/g, '$1.')
   const faltou = caso.espera.filter((re) => !re.test(conferir))
   const sobrou = (caso.naoEspera ?? []).filter((re) => re.test(conferir))
   const passou = !r.error && !faltou.length && !sobrou.length
   if (passou) ok++
-  console.log(`\n${passou ? '✓' : '✗'} ${i + 1}. ${caso.nome}${passou ? '' : `  (faltou: ${faltou.join(' ')}${sobrou.length ? `; não devia ter: ${sobrou.join(' ')}` : ''})`}`)
+  console.log(`\n${passou ? '✓' : '✗'} ${i + 1}. ${caso.nome}  [consulta aos sites: ${r.consulta ?? '-'}]${passou ? '' : `  (faltou: ${faltou.join(' ')}${sobrou.length ? `; não devia ter: ${sobrou.join(' ')}` : ''})`}`)
   console.log(texto.replace(/\n{2,}/g, '\n').split('\n').map((l) => '   ' + l).join('\n'))
 }
 console.log(`\n== Casos dos professores: ${ok}/${so ? 1 : CASOS.length}`)
