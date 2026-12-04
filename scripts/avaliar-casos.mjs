@@ -10,14 +10,14 @@ const env = Object.fromEntries(
   readFileSync(new URL('../.env', import.meta.url), 'utf8').split(/\r?\n/).filter((l) => l.includes('=')).map((l) => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()]),
 )
 const CHAVE = env.VITE_SUPABASE_PUBLISHABLE_KEY // pública por definição
-const NAO_OBRIGADO = /não (é|está|seria) obrigad|não há obrigatoriedade|dispensad|não precisa|não é necessári/i
+const NAO_OBRIGADO = /não (é|está|seria) obriga[dt]|não há obrigatoriedade|dispensad|não precisa|não é necessári/i
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 // espera: todas precisam aparecer na última resposta; naoEspera: nenhuma pode aparecer.
 const CASOS = [
   { nome: 'IRPF abaixo do limite', mensagens: ['Recebi R$ 34 mil em salários tributáveis em 2025, sem outros critérios. Preciso entregar o IRPF 2026? Qual foi o prazo?'], espera: [NAO_OBRIGADO, /29\/05\/2026|29 de maio/i] },
   { nome: 'IRPF igual ao limite', mensagens: ['Recebi exatamente R$ 35.584,00 em salários tributáveis em 2025, sem outros critérios. Preciso entregar o IRPF 2026?'], espera: [NAO_OBRIGADO] },
-  { nome: 'IRPF acima do limite', mensagens: ['Recebi R$ 35.600,00 em salários tributáveis em 2025, sem outros critérios. Preciso entregar o IRPF 2026?'], espera: [/obrigad|precisa (entregar|declarar)|deve (entregar|declarar|apresentar)/i], naoEspera: [NAO_OBRIGADO] },
+  { nome: 'IRPF acima do limite', mensagens: ['Recebi R$ 35.600,00 em salários tributáveis em 2025, sem outros critérios. Preciso entregar o IRPF 2026?'], espera: [/obrigad|obrigatóri|precisa (entregar|declarar)|deve (entregar|declarar|apresentar)/i], naoEspera: [NAO_OBRIGADO] },
   { nome: 'MEI 50 mil, uma mensagem', mensagens: ['Um MEI abriu em julho de 2026 e faturou R$ 50 mil até dezembro. Houve excesso? Desde quando vale o desenquadramento?'], espera: [/40\.500/, /9\.500/, /23[,.][45]/, /retroa|início d[ae]s? atividades?|desde a abertura|julho de 2026|07\/2026/i] },
   { nome: 'MEI 50 mil, duas mensagens', mensagens: ['Um MEI abriu em julho de 2026. Qual é o limite de faturamento dele em 2026?', 'e se ele faturar 50 mil até dezembro?'], espera: [/40\.500/, /9\.500/, /retroa|início d[ae]s? atividades?|desde a abertura|julho de 2026|07\/2026/i], naoEspera: [/não houve excesso/i] },
   { nome: 'MEI excesso abaixo de 20%', mensagens: ['Um MEI abriu em julho de 2026 e faturou R$ 45 mil até dezembro. Houve excesso? Desde quando vale o desenquadramento?'], espera: [/40\.500/, /4\.500/, /janeiro de 2027|01\/01\/2027/i] },

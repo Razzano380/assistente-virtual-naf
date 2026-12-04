@@ -2,6 +2,7 @@
 // esperada está nas fontes (e se as perguntas fora da base recebem "Não encontrei").
 // Gasta cota da Groq e respeita o limite de 20 perguntas a cada 10 min: espera 32 s entre perguntas (~40 min).
 // Uso: npm run avaliar:chat            (todas)   ·   npm run avaliar:chat -- 10   (só as 10 primeiras)
+//      npm run avaliar:chat -- amostra  (1 a cada 4 + as fora da base, ~24; cache próprio: chat-amostra.json)
 // Retoma de onde parou: as respostas ficam em scripts/.cache/chat.json (apague para recomeçar).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { gerarEmbeddings } from '../src/lib/embeddings.ts'
@@ -14,13 +15,15 @@ const env = Object.fromEntries(
 const URL_CHAT = `${env.VITE_SUPABASE_URL}/functions/v1/chat`
 const CHAVE = env.VITE_SUPABASE_PUBLISHABLE_KEY // pública por definição
 const { perguntas } = JSON.parse(readFileSync(new URL('./gabarito.json', import.meta.url), 'utf8'))
-const limite = Number(process.argv[2]) || perguntas.length
-const arq = new URL('./.cache/chat.json', import.meta.url)
+// A amostra checa regressão sem gastar a cota diária inteira da Groq (as 80 levam ~3 dias de cota).
+const amostra = process.argv[2] === 'amostra'
+const lista = amostra ? perguntas.filter((p, i) => !p.doc || i % 4 === 0) : perguntas.slice(0, Number(process.argv[2]) || perguntas.length)
+const arq = new URL(`./.cache/${amostra ? 'chat-amostra' : 'chat'}.json`, import.meta.url)
 mkdirSync(new URL('./.cache/', import.meta.url), { recursive: true })
 const feitas = existsSync(arq) ? JSON.parse(readFileSync(arq, 'utf8')) : {}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
-for (const p of perguntas.slice(0, limite)) {
+for (const p of lista) {
   if (feitas[p.pergunta]) continue
   const [embedding] = await gerarEmbeddings([p.pergunta], 'query')
   let r
@@ -46,7 +49,7 @@ for (const p of perguntas.slice(0, limite)) {
 
 let ok = 0, n = 0
 const falhas = []
-for (const p of perguntas.slice(0, limite)) {
+for (const p of lista) {
   const r = feitas[p.pergunta]
   if (!r) continue
   n++
