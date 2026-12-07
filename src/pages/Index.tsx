@@ -132,7 +132,13 @@ export default function Index() {
             <ChatMessage key={m.id} mensagem={m} />
           ))}
           {carregando && mensagens[mensagens.length - 1]?.role === 'user' && (
-            <p className="flex items-center gap-2 text-sm text-muted-foreground" role="status">
+            <p className="flex items-center gap-3 text-sm text-muted-foreground" role="status">
+              {/* O lobo "pensando" enquanto a resposta é buscada (ideia da equipe do NAF). */}
+              <img
+                src={`${import.meta.env.BASE_URL}lobo.webp`}
+                alt=""
+                className="h-24 w-auto shrink-0 rounded-xl bg-white object-contain p-1"
+              />
               <Loader2 className="h-4 w-4 animate-spin text-primary" aria-hidden />
               {modeloPronto
                 ? 'Consultando os documentos…'

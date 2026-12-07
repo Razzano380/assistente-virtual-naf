@@ -1,5 +1,4 @@
 import ReactMarkdown from 'react-markdown'
-import { Scale } from 'lucide-react'
 import { SourcesList } from './SourcesList'
 import type { Mensagem } from './types'
 
@@ -16,12 +15,12 @@ export function ChatMessage({ mensagem }: { mensagem: Mensagem }) {
     )
   return (
     <article aria-label="Resposta do assistente" className="mr-auto flex max-w-[92%] items-start gap-2">
-      <div
-        aria-hidden
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow"
-      >
-        <Scale className="h-4 w-4" />
-      </div>
+      {/* Mascote da FMU como foto do assistente: recorta a cabeça (topo da imagem). */}
+      <img
+        src={`${import.meta.env.BASE_URL}lobo.webp`}
+        alt=""
+        className="h-10 w-10 shrink-0 rounded-full bg-white object-cover object-[50%_8%] shadow-glow"
+      />
       <div className="min-w-0 rounded-2xl rounded-tl-sm border border-border bg-card px-4 py-2.5 text-sm leading-relaxed shadow-sm">
         <div className="prose-chat break-words">
           {/* Links abrem em nova aba para não perder a conversa. */}
