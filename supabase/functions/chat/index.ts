@@ -130,6 +130,7 @@ const EDICOES = 'Edições da base: P&R IRPF 2026 (declaração de 2026, ano-cal
 const PROMPT_ESCOLHA = `Você recebe uma pergunta e trechos numerados de documentos da Receita Federal (cada um começa pelo título da pergunta do documento).
 Escolha os trechos que respondem à pergunta, do mais útil para o menos útil, no máximo ${K}.
 Compare a situação descrita em cada título com a da pergunta: o usuário usa palavras do dia a dia e o título, termos técnicos (sinônimos e paráfrases valem). Prefira o título que trata da mesma situação.
+Equivalências comuns: dono do imóvel = locador ou proprietário; inquilino = locatário; dinheiro para sair do imóvel = indenização para desocupação; patrão = empregador ou fonte pagadora; salário = rendimento do trabalho assalariado.
 Atenção ao assunto exato: IRPF (declaração de pessoa física), Dirf (declaração da fonte pagadora) e MEI são coisas diferentes.
 "Declaração do IR" ou "do imposto de renda", sem outra indicação, é a Declaração de Ajuste Anual (DAA) da pessoa física, não a Dirf nem a DASN do MEI.
 Se a pergunta tiver mais de uma parte ou pedir uma conta, escolha trechos que cubram cada parte (ex.: o limite de faturamento e o que acontece quando ele é ultrapassado; a declaração anual e o pagamento mensal do DAS).
